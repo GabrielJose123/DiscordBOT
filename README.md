@@ -15,6 +15,8 @@ Bot de Discord para cadastrar servidores Linux e consultá-los via SSH, sem sair
 | `/ping` | Responde `pong` |
 | `/git` | Mostra um embed de teste |
 
+Os comandos `/ssh` só funcionam para administradores do servidor do Discord.
+
 ## Como funciona
 
 ```text
@@ -72,10 +74,10 @@ src/
 ## Limitações
 
 - As senhas SSH são salvas sem criptografia.
-- O bot não verifica permissões: quem tiver acesso aos comandos no Discord pode executar qualquer comando nos servidores cadastrados.
+- Administradores do Discord podem executar qualquer comando nos servidores cadastrados, sem lista de comandos permitidos.
 - A API não tem autenticação e não deve ficar exposta na rede.
 
-Próximos passos: restringir os comandos por cargo, autenticar por chave SSH e proteger a API.
+Próximos passos: autenticar por chave SSH e proteger a API.
 
 ## Tecnologias
 

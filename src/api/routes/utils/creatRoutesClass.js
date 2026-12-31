@@ -44,7 +44,7 @@ class CreateRoutes {
     delete(url) {
         const param = url.replace(/[\/:]/g, "");
         this.router.delete(url, async (req,res) => {
-            const op = await this.dataBase.delete({ [param]: req.params.param });
+            const op = await this.dataBase.delete({ [param]: req.params[param] });
             res.send(op)
         });
 
@@ -54,7 +54,7 @@ class CreateRoutes {
     put(url) {
         const param = url.replace(/[\/:]/g, "");
         this.router.put(url, async (req,res) => {
-            const data = await this.dataBase.findOneBy({ [param]: req.params.param });
+            const data = await this.dataBase.findOneBy({ [param]: req.params[param] });
             const saveMerge = this.dataBase.save(this.dataBase.merge(data, req.body))
         });
 

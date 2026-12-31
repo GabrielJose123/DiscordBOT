@@ -1,4 +1,5 @@
 const { SlashCommandBuilder } = require('@discordjs/builders');
+const { MessageFlags, PermissionFlagsBits } = require('discord.js');
 const ConnectSSH = require('../ssh/connectSSH');
 const dotenv = require('dotenv');
 const FetchOp = require('../utils/FetchOp');
@@ -10,6 +11,7 @@ dotenv.config({ silent: true });
 const ssh = new SlashCommandBuilder()
     .setName('ssh')
     .setDescription('COMANDOS PARA SERVIDORES SSH')
+    .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
     .addSubcommand(subcommand =>
         subcommand
             .setName('cadastrar')
@@ -115,7 +117,7 @@ const runComma= async (interaction) => {
 
     const serverTarget = Object.values(serverData).find(item => item.serverName === serverReq);
 
-    !serverTarget && botWrite(interaction, `Servidor ${serverReq} não encontrado.`);
+    if (!serverTarget) return botWrite(interaction, `Servidor ${serverReq} não encontrado.`);
 
     const serverObj = {
         username: serverTarget.username,
@@ -144,7 +146,7 @@ const verSpace = async (interaction) => {
 
     const serverTarget = Object.values(serverData).find(item => item.serverName === serverReq);
 
-    !serverTarget && botWrite(interaction, `Servidor ${serverReq} não encontrado.`);
+    if (!serverTarget) return botWrite(interaction, `Servidor ${serverReq} não encontrado.`);
 
     const serverObj = {
         username: serverTarget.username,
@@ -169,6 +171,14 @@ module.exports = {
     data: ssh,
 
     async execute(interaction) {
+        // O padrão do comando pode ser alterado nas configurações do Discord, por isso a checagem aqui também.
+        if (!interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
+            return interaction.reply({
+                content: 'Apenas administradores podem usar este comando.',
+                flags: MessageFlags.Ephemeral
+            });
+        }
+
         await interaction.deferReply();
 
         const subcommands = {
